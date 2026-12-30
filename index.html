@@ -362,6 +362,14 @@
 .pr-fb.mal{background:#FDEDED;color:#7A1A12}
 .pr-fr{margin-top:6px;font-weight:700}
 .pr-next{margin-top:12px;width:100%;border:0;border-radius:10px;background:var(--green);color:#fff;padding:12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+/* Planos de evacuación (Planos HyS): imagen con zoom */
+.plano-v{overflow:auto; max-height:75vh; border:1px solid var(--line); border-radius:var(--radius); background:#fff; -webkit-overflow-scrolling:touch;}
+.plano-v img{display:block; width:100%; max-width:none; height:auto;}
+.plano-b{display:flex; gap:8px; align-items:center; margin:0 0 10px;}
+.plano-b button{min-width:48px; min-height:44px; padding:0 14px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); font:inherit; font-weight:800; font-size:18px; cursor:pointer;}
+.plano-b button.t{font-size:13px;}
+.plano-r{display:grid; gap:8px; font-size:13px; color:var(--navy); line-height:1.4;}
+.plano-r .l{display:inline-block; width:22px; height:5px; border-radius:2px; background:#2B8A2F; vertical-align:middle; margin-right:8px;}
 </style>
 </head>
 <body>
@@ -863,7 +871,8 @@
       <div class="acc-body">
         <ul class="checklist">
           <li><span class="dot"></span><div>Repositorio: <b>hyslhmh-sudo/hmh-contraincendios</b> (GitHub Pages). Archivos: index.html, sw.js, manifest.webmanifest, íconos, mapas.json y los planos (el nombre de cada uno figura en mapas.json; si se cambia un plano, subirlo con otro nombre).</div></li>
-          <li><span class="dot"></span><div><b>Mapas:</b> se editan en el <a href="editor-mapas.html" target="_blank" rel="noopener">editor de mapas</a> (rutas, salidas, escaleras, refugios y evacuación horizontal). Se descarga mapas.json y se sube al repositorio; no hace falta cambiar la VERSION: la app busca siempre los mapas más nuevos cuando hay internet.</div></li>
+          <li><span class="dot"></span><div><b>Planta Baja y Azotea:</b> son los planos «Evacuación General» y «Evacuación · Terraza» de <a href="https://hyslhmh-sudo.github.io/planos-hys/" target="_blank" rel="noopener">Planos HyS</a>, guardados como imagen (plano-evacuacion-…). Si cambian allá, hay que volver a sacar la imagen y subirla con otro nombre.</div></li>
+          <li><span class="dot"></span><div><b>Planta Alta:</b> se edita en el <a href="editor-mapas.html" target="_blank" rel="noopener">editor de mapas</a> (rutas, salidas, escaleras, refugios y evacuación horizontal). Se descarga mapas.json y se sube al repositorio; no hace falta cambiar la VERSION: la app busca siempre los mapas más nuevos cuando hay internet.</div></li>
           <li><span class="dot"></span><div>Para cambiar algo: partir siempre de la versión publicada en el repositorio, nunca de una copia vieja.</div></li>
           <li><span class="dot"></span><div>Subir el index.html nuevo y, en el mismo cambio, el sw.js con un número de VERSION más alto (por ejemplo, hmh-v3 → hmh-v4). Sin eso, los celulares que ya la tienen instalada no se actualizan.</div></li>
           <li><span class="dot"></span><div>GitHub publica en uno o dos minutos. Para comprobarlo, abrir la app en el navegador y revisar esta pantalla: abajo figura la versión.</div></li>
@@ -889,7 +898,7 @@
         </ul>
       </div>
     </details>
-    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v18 · 01/11/2026 · Servicio de Higiene y Seguridad Laboral</p>
+    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v19 · 30/12/2026 · Servicio de Higiene y Seguridad Laboral</p>
   </section>
 
   <!-- ===================== EXTINTORES ===================== -->
@@ -945,8 +954,8 @@
     <div class="card" style="cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 18px" onclick="goTo('planos-menu')">
       <div style="flex:none; width:48px; height:48px; border-radius:14px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff;"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
-        <div style="font-size:16px; font-weight:800; color:var(--navy)">Mapas interactivos</div>
-        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas de salida de tu servicio</div>
+        <div style="font-size:16px; font-weight:800; color:var(--navy)">Planos de evacuación</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas de salida por planta</div>
       </div>
       <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
     </div>
@@ -1195,7 +1204,7 @@
   <!-- ===================== PLANOS: MENÚ DE PLANTAS ===================== -->
   <section class="view" id="view-planos-menu">
     <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('evacuacion')">← Evacuación</span></div>
-    <div class="section-head"><h2>Mapas interactivos</h2><p>Elegí la planta, después tu servicio para ver sus rutas de salida.</p></div>
+    <div class="section-head"><h2>Planos de evacuación</h2><p>Elegí la planta donde estás.</p></div>
     <div class="card" style="cursor:pointer; margin-bottom:12px; display:flex; align-items:center; gap:14px; padding:18px" onclick="goTo('mapa-pa')">
       <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:28px;; color:#fff"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
@@ -1208,7 +1217,15 @@
       <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--steel); display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
         <div style="font-size:16px; font-weight:800; color:var(--navy)">Planta Baja</div>
-        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas por servicio y simulación de salida bloqueada</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Plano general con rutas, salidas y puntos de encuentro</div>
+      </div>
+      <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
+    </div>
+    <div class="card" style="cursor:pointer; margin-top:12px; display:flex; align-items:center; gap:14px; padding:18px" onclick="goTo('mapa-te')">
+      <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--steel); display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff"><span class="gicon">&#xe55b;</span></div>
+      <div style="flex:1">
+        <div style="font-size:16px; font-weight:800; color:var(--navy)">Azotea</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas para quienes trabajan en la terraza</div>
       </div>
       <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
     </div>
@@ -1218,7 +1235,7 @@
 
     <!-- ===================== MAPA INTERACTIVO PA ===================== -->
   <section class="view" id="view-mapa-pa">
-    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Mapas interactivos</span></div>
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
     <div class="section-head"><h2>Planta Alta</h2><p>Elegí tu servicio para ver sus rutas. Tocá una salida para simular que está bloqueada.</p></div>
     <div class="cod-banner" id="codBannerPa"><span class="cb-t"></span><button type="button" aria-label="Cerrar" onclick="cerrarBannerCodigo(this)">×</button></div>
     <div class="card" style="margin-bottom:12px; padding:14px">
@@ -1297,67 +1314,23 @@
     </details>
   </section>
 
-  <!-- ===================== MAPA INTERACTIVO PB ===================== -->
+  <!-- ===================== PLANOS PB Y AZOTEA (salen de Planos HyS) ===================== -->
   <section class="view" id="view-mapa-pb">
-    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Mapas interactivos</span></div>
-    <div class="section-head"><h2>Planta Baja</h2><p>Elegí tu servicio para ver sus rutas. Tocá una salida para simular que está bloqueada.</p></div>
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
+    <div class="section-head"><h2>Planta Baja</h2><p>Si se ordena evacuar: seguí la línea verde, en el sentido de las flechas, hasta la salida. Agrandá el plano y deslizá para encontrar tu sector.</p></div>
     <div class="cod-banner" id="codBannerPb"><span class="cb-t"></span><button type="button" aria-label="Cerrar" onclick="cerrarBannerCodigo(this)">×</button></div>
-    <div class="card" style="margin-bottom:12px; padding:14px">
-      <label style="font-size:13px; font-weight:800; color:var(--navy); display:block; margin-bottom:8px">Tu servicio</label>
-      <select id="servicioSelectPB" onchange="mostrarRutasServicioPB(this.value)" style="width:100%; padding:12px; border-radius:10px; border:1.5px solid var(--line); font-size:14px; background:#fff; color:var(--navy)">
-        <option value="">— Elegí tu servicio —</option></select>
-      <div class="leyenda-rutas" style="margin-top:12px">
-        <button type="button" class="tg-nv" data-nv="preferente" aria-pressed="true" onclick="toggleNivel('preferente')"><span class="l" style="background:#0E8F4F"></span><span><b>Verde:</b> salida de preferencia, al punto de encuentro más próximo.</span><span class="tg-sw"></span></button>
-        <button type="button" class="tg-nv" data-nv="alternativa" aria-pressed="false" onclick="toggleNivel('alternativa')"><span class="l" style="background:#1F5FBF"></span><span><b>Azul:</b> salida alternativa, si no se puede salir por la verde (más tiempo de evacuación).</span><span class="tg-sw"></span></button>
-        <button type="button" class="tg-nv" data-nv="no-recomendada" aria-pressed="false" onclick="toggleNivel('no-recomendada')"><span class="l" style="background:#E6A700"></span><span><b>Amarillo:</b> no recomendada pero posible: ahí no está planificada la asistencia del paciente.</span><span class="tg-sw"></span></button>
-        <div style="font-size:11.5px;font-weight:800;color:var(--steel-dark);text-transform:uppercase;letter-spacing:.4px;margin-top:6px">Pacientes que no pueden evacuar caminando</div>
-        <button type="button" class="tg-nv" data-nv="tr-recomendado" aria-pressed="false" onclick="toggleNivel('tr-recomendado')"><span class="l" style="background:#E0218A"></span><span><b>Rosa:</b> traslado horizontal recomendado al sector de refugio.</span><span class="tg-sw"></span></button>
-        <button type="button" class="tg-nv" data-nv="tr-no-apto" aria-pressed="false" onclick="toggleNivel('tr-no-apto')"><span class="l" style="background:#8A9099"></span><span><b>Gris:</b> recorrido no apto para camilla o cama.</span><span class="tg-sw"></span></button>
-      </div>
-      <div id="infoPb" class="info-serv" style="display:none"></div>
-    </div>
-    <div id="mapaPbWrap" style="position:relative; width:100%; border-radius:var(--radius); overflow:visible; border:1px solid var(--line)">
-      <img style="width:100%; display:block" alt="Mapa interactivo Planta Baja">
-<svg id="routeSvgPB" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
-      <defs>
-        <marker id="arrow-pb" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#0E8F4F"/>
-        </marker>
-        <marker id="arrow-pb-blocked" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.2" markerHeight="2.2" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#D62828"/>
-        </marker>
-      </defs>
-      <g id="zonasGroupPB"></g>
-      </svg>
-        <div class="map-tag" style="left:calc(7.9% + 22px); top:89.1%">Ingreso principal</div>    </div>
-    <div id="mapaPbNota" class="card" style="margin-top:12px; display:none">
-      <div style="font-size:13px; color:var(--navy)" id="mapaPbNotaTexto"></div>
-    </div>
-  
-    <details class="acc" name="map-pb" style="--acc:var(--steel-dark); margin-top:12px">
-      <summary><span class="acc-ic"><span class="gicon">&#xef7a;</span></span><span class="acc-t"><b>Referencias del mapa</b></span><span class="acc-chev">▾</span></summary>
-      <div class="acc-body">
-        <ul class="checklist">
-          <li><span class="dot" style="display:none"></span><div style="font-size:12.5px"><span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--red); vertical-align:middle; margin-right:6px"></span>Salida al exterior</div></li>
-          <li><span class="dot" style="display:none"></span><div style="font-size:12.5px"><span style="display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--steel); vertical-align:middle; margin-right:6px"></span>Escalera protegida contra humo</div></li>
-        </ul>
-        <div style="display:flex; gap:14px; margin-top:10px; font-size:11.5px; color:var(--ink-soft); flex-wrap:wrap">
-        <span><span style="display:inline-block; width:16px; height:3px; background:#0E8F4F; vertical-align:middle; margin-right:4px"></span>Ruta disponible</span>
-        <span><span style="display:inline-block; width:16px; height:3px; background:#9a9a9a; vertical-align:middle; margin-right:4px"></span>Salida bloqueada</span>
-      </div>
-      </div>
-    </details>
-    <details class="acc" name="map-pb" style="--acc:var(--steel)">
-      <summary><span class="acc-ic"><span class="gicon">&#xe55b;</span></span><span class="acc-t"><b>Más opciones</b><span>Zonas protegidas</span></span><span class="acc-chev">▾</span></summary>
-      <div class="acc-body">
-        <label style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:13px; color:var(--navy); cursor:pointer">
-        <input type="checkbox" id="toggleZonasPB" onchange="toggleZonasEstancasPB(this.checked)" style="width:18px; height:18px">
-        Ver zonas protegidas contra humo
-      </label>
-      </div>
-    </details>
+    <div class="plano-b"><button type="button" aria-label="Agrandar el plano" onclick="zoomPlano('pb',1)">+</button><button type="button" aria-label="Achicar el plano" onclick="zoomPlano('pb',-1)">−</button><button type="button" class="t" onclick="zoomPlano('pb',0)">Ver entero</button></div>
+    <div class="plano-v" id="plano-pb" tabindex="0" aria-label="Plano de evacuación, Planta Baja"><img src="plano-evacuacion-pb-1.webp" alt="Plano de evacuación del HMH, Planta Baja: rutas en verde, salidas, puntos de encuentro y equipos contra incendio" data-z="1"></div>
+    <div class="card" style="margin-top:12px; padding:14px"><div class="plano-r"><div><span class="l"></span><b>Línea verde:</b> ruta de evacuación hasta la salida.</div><div><b>Puntos de encuentro:</b> estacionamiento del personal (este) y estacionamiento de pacientes (oeste).</div><div><b>Rojo:</b> extintores, hidrantes y pulsadores de alarma.</div><div><b>ES:</b> escalera. <b>Prohibido usar los ascensores.</b></div></div></div>
   </section>
 
+  <section class="view" id="view-mapa-te">
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
+    <div class="section-head"><h2>Azotea</h2><p>Para quienes trabajan en la terraza. Si se ordena evacuar: seguí la línea verde hasta la caja de escalera y bajá a Planta Baja.</p></div>
+    <div class="plano-b"><button type="button" aria-label="Agrandar el plano" onclick="zoomPlano('te',1)">+</button><button type="button" aria-label="Achicar el plano" onclick="zoomPlano('te',-1)">−</button><button type="button" class="t" onclick="zoomPlano('te',0)">Ver entero</button></div>
+    <div class="plano-v" id="plano-te" tabindex="0" aria-label="Plano de evacuación, Azotea"><img src="plano-evacuacion-azotea-1.webp" alt="Plano de evacuación del HMH, Azotea: rutas en verde, salidas, puntos de encuentro y equipos contra incendio" data-z="1"></div>
+    <div class="card" style="margin-top:12px; padding:14px"><div class="plano-r"><div><span class="l"></span><b>Línea verde:</b> ruta desde cada sala de máquinas hasta la caja de escalera.</div><div>Bajá por la escalera hasta Planta Baja y seguí la línea verde hasta la salida.</div><div><b>Rojo:</b> extintores e hidrantes.</div><div><b>Prohibido usar los ascensores.</b></div></div></div>
+  </section>
 
 
 </main>
@@ -1578,7 +1551,6 @@ function renderTriviaResultado(){
 
 /* ============ Mapas: se dibujan desde mapas.json (se edita con editor-mapas.html) ============ */
 let MAPAS = null;
-let NOMBRE_SALIDA_PB = {};
 const MK_ICON = {
   salida:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="10" height="18" rx="1"/><path d="M13 12h8M17 8l4 4-4 4"/></svg>',
   escalera:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h6v-6h6v-6h6"/></svg>',
@@ -1587,14 +1559,12 @@ const MK_ICON = {
 };
 const MAPA_CONF = {
   pa:{wrap:'mapaPaWrap', svg:'routeSvg', sel:'servicioSelect', zg:'zonasGroup', hg:'horizontalGroup', hsel:'horizontalSelect', mk:'map-mk', cls:{salida:'salida', 'escalera-pb':'salida escalera-pb', escalera:'salida caja-estanca', 'escalera-interna':'salida escalera-interna', encuentro:'encuentro'}, onclick:'toggleSalida(this)', route:'service-route', arrow:'arrow-fast', zona:'zona-estanca', zbg:'zona-label-bg', zlab:'zona-label'},
-  pb:{wrap:'mapaPbWrap', svg:'routeSvgPB', sel:'servicioSelectPB', zg:'zonasGroupPB', hg:null, hsel:null, mk:'map-mk-pb', cls:{salida:'salida-pb', 'escalera-pb':'salida-pb escalera-pb', escalera:'salida-pb estanco-pb', 'escalera-interna':'salida-pb escalera-interna', encuentro:'encuentro'}, onclick:'toggleSalidaPB(this)', route:'service-route-pb', arrow:'arrow-pb', zona:'zona-estanca-pb', zbg:'zona-label-bg-pb', zlab:'zona-label-pb'}
 };
 function escMapa(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 function dMapa(p, cerrar){ return p.map(function(q,i){ return (i?'L':'M') + q[0].toFixed(2) + ',' + q[1].toFixed(2); }).join(' ') + (cerrar?' Z':''); }
 function renderMapas(){
   if(!MAPAS) return;
-  NOMBRE_SALIDA_PB = {};
-  ['pa','pb'].forEach(function(k){
+  ['pa'].forEach(function(k){
     const P = MAPAS.plantas[k], C = MAPA_CONF[k]; if(!P) return;
     const ns = 'http://www.w3.org/2000/svg';
     const sel = document.getElementById(C.sel);
@@ -1605,7 +1575,6 @@ function renderMapas(){
     const tipos = {};
     P.marcadores.forEach(function(m){
       tipos[m.num] = m.tipo;
-      if(k==='pb' && m.nombre) NOMBRE_SALIDA_PB[m.num] = m.nombre;
       const d = document.createElement('div');
       d.className = C.mk + ' ' + (C.cls[m.tipo] || C.cls.escalera);
       d.dataset.num = m.num;
@@ -1662,7 +1631,6 @@ function renderMapas(){
   const ops = '<option value="">Todas</option>' + (MAPAS.asistencias||[]).map(function(a){ return '<option value="'+escMapa(a.id)+'">'+escMapa(a.nombre)+'</option>'; }).join('');
   document.querySelectorAll('.asist-select').forEach(function(s){ s.innerHTML = ops; s.value = asistActual; });
   if(servicioActual){ document.getElementById('servicioSelect').value = servicioActual; mostrarRutasServicio(servicioActual); }
-  if(servicioActualPB){ document.getElementById('servicioSelectPB').value = servicioActualPB; mostrarRutasServicioPB(servicioActualPB); }
   codLlenarServicios();
 }
 function cargarMapas(){
@@ -1693,17 +1661,33 @@ function verCodigoEnMapa(cod){
   const v = (document.getElementById('codServicio')||{}).value || codLeerServicio();
   if(!v){ showToast('Elegí primero tu servicio, arriba en esta pantalla'); document.getElementById('codServicio').focus(); return; }
   const k = v.split(':')[0], id = v.slice(3);
+  if(k==='pb'){   // Planta Baja: plano general de Planos HyS, sin capas por color
+    const ban = document.getElementById('codBannerPb');
+    ban.querySelector('.cb-t').innerHTML = {
+      refugio:'<b>Código Verde, al refugio.</b> El traslado al refugio no está dibujado en este plano: seguí a tu Líder de Sector.',
+      exterior:'<b>Código Verde, al exterior.</b> Seguí la línea verde desde tu sector hasta la salida.',
+      pb:'<b>Código Verde, a Planta Baja.</b> Tu servicio está en Planta Baja: preparate para recibir a los que bajan.',
+      general:'<b>Código Verde general.</b> Seguí la línea verde hasta la salida y andá al punto de encuentro.'}[cod];
+    ban.style.display = 'flex'; goTo('mapa-pb'); return;
+  }
   const C = COD_MAPA[cod]; let txt = C.txt;
-  if(cod==='pb' && k==='pb') txt = '<b>Código Verde, a Planta Baja.</b> Tu servicio está en Planta Baja: preparate para recibir a los que bajan. Abajo ves tu propia salida, por si después se ordena salir.';
   Object.keys(C.niveles).forEach(function(nv){
     verNivel[nv] = C.niveles[nv];
     document.querySelectorAll('.tg-nv[data-nv="'+nv+'"]').forEach(function(b){ b.setAttribute('aria-pressed', verNivel[nv] ? 'true' : 'false'); });
   });
-  const ban = document.getElementById(k==='pa' ? 'codBannerPa' : 'codBannerPb');
+  const ban = document.getElementById('codBannerPa');
   ban.querySelector('.cb-t').innerHTML = txt; ban.style.display = 'flex';
-  goTo(k==='pa' ? 'mapa-pa' : 'mapa-pb');
-  const sel = document.getElementById(k==='pa' ? 'servicioSelect' : 'servicioSelectPB'); sel.value = id;
-  if(k==='pa') mostrarRutasServicio(id); else mostrarRutasServicioPB(id);
+  goTo('mapa-pa');
+  const sel = document.getElementById('servicioSelect'); sel.value = id;
+  mostrarRutasServicio(id);
+}
+/* Zoom de los planos de Planta Baja y Azotea: mantiene a la vista el centro de lo que se mira */
+function zoomPlano(id, d){
+  const v = document.getElementById('plano-'+id), im = v.querySelector('img');
+  const z0 = +im.dataset.z || 1, z = d ? Math.min(6, Math.max(1, d>0 ? z0*1.5 : z0/1.5)) : 1;
+  const cx = (v.scrollLeft + v.clientWidth/2) / v.scrollWidth, cy = (v.scrollTop + v.clientHeight/2) / v.scrollHeight;
+  im.dataset.z = z; im.style.width = (z*100)+'%';
+  v.scrollLeft = cx*v.scrollWidth - v.clientWidth/2; v.scrollTop = cy*v.scrollHeight - v.clientHeight/2;
 }
 function cerrarBannerCodigo(el){ el.closest('.cod-banner').style.display = 'none'; }
 
@@ -1786,13 +1770,11 @@ function toggleNivel(nv){
   verNivel[nv] = !verNivel[nv];
   document.querySelectorAll('.tg-nv[data-nv="'+nv+'"]').forEach(function(b){ b.setAttribute('aria-pressed', verNivel[nv] ? 'true' : 'false'); });
   if(servicioActual) mostrarRutasServicio(servicioActual);
-  if(servicioActualPB) mostrarRutasServicioPB(servicioActualPB);
 }
 function cambiarAsistencia(v){
   asistActual = v;
   document.querySelectorAll('.asist-select').forEach(function(s){ s.value = v; });
   if(servicioActual) mostrarRutasServicio(servicioActual);
-  if(servicioActualPB) mostrarRutasServicioPB(servicioActualPB);
 }
 /* Rutas por color y asistencia: verde (preferente) y azul (alternativa) siguen por el tramo exterior hasta el punto de encuentro; amarillo termina en la salida. */
 function infoServicio(k, servicioKey){
@@ -1854,28 +1836,13 @@ function mostrarRutaHorizontal(routeId){
   }
 }
 
-function toggleZonasEstancasPB(mostrar){
-  document.querySelectorAll('.zona-estanca-pb').forEach(function(z){
-    z.style.display = mostrar ? 'block' : 'none';
-  });
-}
-
 function toggleZonasEstancas(mostrar){
   document.querySelectorAll('.zona-estanca').forEach(function(z){
     z.style.display = mostrar ? 'block' : 'none';
   });
 }
 
-let servicioActualPB = '';
-
-function mostrarRutasServicioPB(servicioKey){
-  servicioActualPB = servicioKey;
-  notaSalidas('.service-route-pb', '.map-mk-pb.salida-pb', 'blocked-pb', servicioKey, document.getElementById('mapaPbNota'), document.getElementById('mapaPbNotaTexto'));
-  const bloqueadas = Array.from(document.querySelectorAll('.map-mk-pb.salida-pb.blocked-pb')).map(function(s){ return s.dataset.num; });
-  mostrarRutasPlanta('pb', servicioKey, bloqueadas);
-}
-
-function etiquetaSalida(n, esPB){ return (esPB && NOMBRE_SALIDA_PB[n]) ? NOMBRE_SALIDA_PB[n] : n; }
+function etiquetaSalida(n, esPB){ return n; }
 function listaNum(arr){ return arr.length<=1 ? arr.join('') : arr.slice(0,-1).join(', ') + ' y ' + arr[arr.length-1]; }
 function notaSalidas(rutaSel, mkSel, blockedCls, servicio, notaEl, textoEl){
   const bloqueadas = Array.from(document.querySelectorAll(mkSel+'.'+blockedCls)).map(s=>s.dataset.num);
@@ -1891,12 +1858,6 @@ function notaSalidas(rutaSel, mkSel, blockedCls, servicio, notaEl, textoEl){
     textoEl.innerHTML = 'Salida(s) disponible(s) para tu servicio: <b>' + listaNum(libres) + '</b>. Dirigite a la más cercana a tu posición.';
   }
 }
-function toggleSalidaPB(el){
-  el.classList.toggle('blocked-pb');
-  if(servicioActualPB) mostrarRutasServicioPB(servicioActualPB);
-  notaSalidas('.service-route-pb', '.map-mk-pb.salida-pb', 'blocked-pb', servicioActualPB, document.getElementById('mapaPbNota'), document.getElementById('mapaPbNotaTexto'));
-}
-
 function mostrarRutasServicio(servicioKey){
   servicioActual = servicioKey;
   notaSalidas('.service-route', '.map-mk.salida', 'blocked', servicioKey, document.getElementById('mapaPaNota'), document.getElementById('mapaPaNotaTexto'));
@@ -1985,7 +1946,6 @@ function showToast(msg){ const t=document.getElementById('toast'); t.textContent
 // flecha: fuerza el símbolo; alinearCon: % horizontal del punto del mapa al que apunta (misma cifra que 'left' del marcador).
 const ORIENTACION = {
   mapaPaWrap: { izq:'Av. Eva Perón\nEstacionamiento de pacientes y visitantes', der:'Estacionamiento del personal', arriba:'', abajo:'', repetirAbajo:true },
-  mapaPbWrap: { izq:'Av. Eva Perón\nEstacionamiento de pacientes y visitantes', der:'Estacionamiento del personal', arriba:'', abajo:'', repetirAbajo:true }
 };
 const FLECHA_ROT = {'→':0,'↘':45,'↓':90,'↙':135,'←':180,'↖':225,'↑':270,'↗':315};
 function flechaSVG(ch){

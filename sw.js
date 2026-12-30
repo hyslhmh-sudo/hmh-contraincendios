@@ -1,8 +1,8 @@
 /* HMH Contraincendios — funcionamiento sin conexión.
    Cada vez que publiques cambios en index.html, subí también este archivo
    cambiando el número de VERSION (v1 → v2 → v3...). */
-const VERSION = 'hmh-v18';
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mapas.json', './mapa-pa-2.jpeg', './mapa-pb-3.jpeg'];
+const VERSION = 'hmh-v19';
+const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mapas.json', './mapa-pa-2.jpeg', './plano-evacuacion-pb-1.webp', './plano-evacuacion-azotea-1.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)
