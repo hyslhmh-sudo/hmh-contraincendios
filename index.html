@@ -362,14 +362,35 @@
 .pr-fb.mal{background:#FDEDED;color:#7A1A12}
 .pr-fr{margin-top:6px;font-weight:700}
 .pr-next{margin-top:12px;width:100%;border:0;border-radius:10px;background:var(--green);color:#fff;padding:12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-/* Planos de evacuación (Planos HyS): imagen con zoom */
-.plano-v{overflow:auto; max-height:75vh; border:1px solid var(--line); border-radius:var(--radius); background:#fff; -webkit-overflow-scrolling:touch;}
-.plano-v img{display:block; width:100%; max-width:none; height:auto;}
-.plano-b{display:flex; gap:8px; align-items:center; margin:0 0 10px;}
-.plano-b button{min-width:48px; min-height:44px; padding:0 14px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); font:inherit; font-weight:800; font-size:18px; cursor:pointer;}
-.plano-b button.t{font-size:13px;}
-.plano-r{display:grid; gap:8px; font-size:13px; color:var(--navy); line-height:1.4;}
-.plano-r .l{display:inline-block; width:22px; height:5px; border-radius:2px; background:#2B8A2F; vertical-align:middle; margin-right:8px;}
+/* Planta Baja y Azotea interactivas (hmh-v21): rutas-pb-azotea.json */
+.ip-m{position:relative; border:1px solid var(--line); border-radius:var(--radius); background:#fff; overflow:hidden; height:min(50vh,560px); touch-action:pan-y;}
+.ip-m svg{display:block; width:100%; height:100%;}
+.ip-m image{opacity:.38;}
+.ip-m.sel image{opacity:.3;}
+.ip-r{fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
+.ip-r.pri{stroke:#0E8F4F; stroke-width:9;}
+.ip-r.sec{stroke:#1F5FBF; stroke-width:5;}
+.ip-r.off{stroke:#9aa3ad; stroke-width:4; stroke-dasharray:3 9;}
+.ip-r.sec.uso{stroke-width:9;}
+.ip-r.flujo{stroke:#fff; stroke-width:3; stroke-dasharray:3 15; animation:ipFlujo .9s linear infinite;}
+@keyframes ipFlujo{to{stroke-dashoffset:-18}}
+.ip-pulso{animation:ipPulso 1.6s ease-out infinite; transform-box:fill-box; transform-origin:center;}
+@keyframes ipPulso{from{transform:scale(.6);opacity:.7}to{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ip-r.flujo,.ip-pulso{animation:none}}
+.ip-s{cursor:pointer;}
+.ip-m text{font-family:inherit; font-weight:800;}
+.ip-h{display:flex; justify-content:space-between; align-items:center; gap:10px; margin:10px 0 8px; font-size:12.5px; color:var(--ink-soft); line-height:1.35;}
+.ip-h button{flex:none; min-height:44px; padding:0 14px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--navy); font:inherit; font-weight:800; cursor:pointer;}
+.ip-sel{width:100%; padding:12px; border-radius:10px; border:1.5px solid var(--line); font-size:16px; background:#fff; color:var(--navy); font-family:inherit;}
+.ip-p{display:grid; gap:10px; margin-top:12px;}
+.ip-c{display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-left:6px solid #0E8F4F; border-radius:12px; background:#fff; color:var(--navy); font-size:14px; line-height:1.4;}
+.ip-c.sec{border-left-color:#1F5FBF;}
+.ip-c.off{border-left-color:#9aa3ad; color:var(--ink-soft);}
+.ip-c>div{flex:1;}
+.ip-c button{flex:none; min-height:44px; padding:0 12px; border:1.5px solid var(--red); border-radius:10px; background:#fff; color:var(--red); font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;}
+.ip-c.off button{border-color:var(--line); color:var(--navy);}
+.ip-n{padding:12px 14px; border-radius:12px; background:#EAF2F6; color:var(--navy); font-size:13px; line-height:1.45;}
+.ip-n.mal{background:#FDEDED; color:#7A1A12;}
 </style>
 </head>
 <body>
@@ -871,7 +892,7 @@
       <div class="acc-body">
         <ul class="checklist">
           <li><span class="dot"></span><div>Repositorio: <b>hyslhmh-sudo/hmh-contraincendios</b> (GitHub Pages). Archivos: index.html, sw.js, manifest.webmanifest, íconos, mapas.json y los planos (el nombre de cada uno figura en mapas.json; si se cambia un plano, subirlo con otro nombre).</div></li>
-          <li><span class="dot"></span><div><b>Planta Baja y Azotea:</b> son los planos «Evacuación General» y «Evacuación · Terraza» de <a href="https://hyslhmh-sudo.github.io/planos-hys/" target="_blank" rel="noopener">Planos HyS</a>, guardados como imagen (plano-evacuacion-…). Si cambian allá, hay que volver a sacar la imagen y subirla con otro nombre.</div></li>
+          <li><span class="dot"></span><div><b>Planta Baja y Azotea:</b> son interactivas. Los servicios, las salidas y las dos rutas de cada uno están en <b>rutas-pb-azotea.json</b>, armado con «Evacuación General» y «Evacuación · Terraza» de <a href="https://hyslhmh-sudo.github.io/planos-hys/" target="_blank" rel="noopener">Planos HyS</a>. Si cambian allá, hay que volver a armar ese archivo y subirlo.</div></li>
           <li><span class="dot"></span><div><b>Planta Alta:</b> se edita en el <a href="editor-mapas.html" target="_blank" rel="noopener">editor de mapas</a> (rutas, salidas, escaleras, refugios y evacuación horizontal). Se descarga mapas.json y se sube al repositorio; no hace falta cambiar la VERSION: la app busca siempre los mapas más nuevos cuando hay internet.</div></li>
           <li><span class="dot"></span><div>Para cambiar algo: partir siempre de la versión publicada en el repositorio, nunca de una copia vieja.</div></li>
           <li><span class="dot"></span><div>Subir el index.html nuevo y, en el mismo cambio, el sw.js con un número de VERSION más alto (por ejemplo, hmh-v3 → hmh-v4). Sin eso, los celulares que ya la tienen instalada no se actualizan.</div></li>
@@ -898,7 +919,7 @@
         </ul>
       </div>
     </details>
-    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v20 · 30/12/2026 · Servicio de Higiene y Seguridad Laboral</p>
+    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v21 · 30/12/2026 · Servicio de Higiene y Seguridad Laboral</p>
   </section>
 
   <!-- ===================== EXTINTORES ===================== -->
@@ -954,8 +975,8 @@
     <div class="card" style="cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 18px" onclick="goTo('planos-menu')">
       <div style="flex:none; width:48px; height:48px; border-radius:14px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:26px; color:#fff;"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
-        <div style="font-size:16px; font-weight:800; color:var(--navy)">Planos de evacuación</div>
-        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas de salida por planta</div>
+        <div style="font-size:16px; font-weight:800; color:var(--navy)">Rutas de evacuación</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Elegí tu servicio y mirá por dónde salir</div>
       </div>
       <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
     </div>
@@ -1206,7 +1227,7 @@
   <!-- ===================== PLANOS: MENÚ DE PLANTAS ===================== -->
   <section class="view" id="view-planos-menu">
     <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('evacuacion')">← Evacuación</span></div>
-    <div class="section-head"><h2>Planos de evacuación</h2><p>Elegí la planta donde estás.</p></div>
+    <div class="section-head"><h2>Rutas de evacuación</h2><p>Elegí la planta donde estás.</p></div>
     <div class="card" style="cursor:pointer; margin-bottom:12px; display:flex; align-items:center; gap:14px; padding:18px" onclick="goTo('mapa-pa')">
       <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:28px;; color:#fff"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
@@ -1219,7 +1240,7 @@
       <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--steel); display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
         <div style="font-size:16px; font-weight:800; color:var(--navy)">Planta Baja</div>
-        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Plano general con rutas, salidas y puntos de encuentro</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Elegí tu servicio y mirá sus dos rutas</div>
       </div>
       <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
     </div>
@@ -1227,7 +1248,7 @@
       <div style="flex:none; width:52px; height:52px; border-radius:14px; background:var(--steel); display:flex; align-items:center; justify-content:center; font-size:28px; color:#fff"><span class="gicon">&#xe55b;</span></div>
       <div style="flex:1">
         <div style="font-size:16px; font-weight:800; color:var(--navy)">Azotea</div>
-        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Rutas para quienes trabajan en la terraza</div>
+        <div style="font-size:12px; color:var(--ink-soft); margin-top:2px">Elegí el galpón y mirá por qué escalera bajar</div>
       </div>
       <div style="flex:none; font-size:22px; color:var(--steel-dark)">›</div>
     </div>
@@ -1237,7 +1258,7 @@
 
     <!-- ===================== MAPA INTERACTIVO PA ===================== -->
   <section class="view" id="view-mapa-pa">
-    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Rutas de evacuación</span></div>
     <div class="section-head"><h2>Planta Alta</h2><p>Elegí tu servicio para ver sus rutas. Tocá una salida para simular que está bloqueada.</p></div>
     <div class="cod-banner" id="codBannerPa"><span class="cb-t"></span><button type="button" aria-label="Cerrar" onclick="cerrarBannerCodigo(this)">×</button></div>
     <div class="card" style="margin-bottom:12px; padding:14px">
@@ -1316,22 +1337,24 @@
     </details>
   </section>
 
-  <!-- ===================== PLANOS PB Y AZOTEA (salen de Planos HyS) ===================== -->
+  <!-- ===================== PLANTA BAJA Y AZOTEA INTERACTIVAS (rutas-pb-azotea.json) ===================== -->
   <section class="view" id="view-mapa-pb">
-    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
-    <div class="section-head"><h2>Planta Baja</h2><p>Si se ordena evacuar: seguí la línea verde, en el sentido de las flechas, hasta la salida. Agrandá el plano y deslizá para encontrar tu sector.</p></div>
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Rutas de evacuación</span></div>
+    <div class="section-head"><h2>Planta Baja</h2><p>Elegí tu servicio y mirá por dónde salir.</p></div>
     <div class="cod-banner" id="codBannerPb"><span class="cb-t"></span><button type="button" aria-label="Cerrar" onclick="cerrarBannerCodigo(this)">×</button></div>
-    <div class="plano-b"><button type="button" aria-label="Agrandar el plano" onclick="zoomPlano('pb',1)">+</button><button type="button" aria-label="Achicar el plano" onclick="zoomPlano('pb',-1)">−</button><button type="button" class="t" onclick="zoomPlano('pb',0)">Ver entero</button></div>
-    <div class="plano-v" id="plano-pb" tabindex="0" aria-label="Plano de evacuación, Planta Baja"><img src="plano-evacuacion-pb-1.webp" alt="Plano de evacuación del HMH, Planta Baja: rutas en verde, salidas, puntos de encuentro y equipos contra incendio" data-z="1"></div>
-    <div class="card" style="margin-top:12px; padding:14px"><div class="plano-r"><div><span class="l"></span><b>Línea verde:</b> ruta de evacuación hasta la salida.</div><div><b>Puntos de encuentro:</b> estacionamiento del personal (este) y estacionamiento de pacientes (oeste).</div><div><b>Rojo:</b> extintores, hidrantes y pulsadores de alarma.</div><div><b>ES:</b> escalera. <b>Prohibido usar los ascensores.</b></div></div></div>
+    <select class="ip-sel" id="ipSel-pb" aria-label="Tu servicio" onchange="ipElegir('pb',this.value)"><option value="">— Elegí tu servicio —</option></select>
+    <div class="ip-h"><span id="ipAyuda-pb"></span><button type="button" id="ipVer-pb" onclick="ipVer('pb')">Ver toda la planta</button></div>
+    <div class="ip-m" id="ipMapa-pb"></div>
+    <div class="ip-p" id="ipPasos-pb" aria-live="polite"></div>
   </section>
 
   <section class="view" id="view-mapa-te">
-    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Planos de evacuación</span></div>
-    <div class="section-head"><h2>Azotea</h2><p>Para quienes trabajan en la terraza. Si se ordena evacuar: seguí la línea verde hasta la caja de escalera y bajá a Planta Baja.</p></div>
-    <div class="plano-b"><button type="button" aria-label="Agrandar el plano" onclick="zoomPlano('te',1)">+</button><button type="button" aria-label="Achicar el plano" onclick="zoomPlano('te',-1)">−</button><button type="button" class="t" onclick="zoomPlano('te',0)">Ver entero</button></div>
-    <div class="plano-v" id="plano-te" tabindex="0" aria-label="Plano de evacuación, Azotea"><img src="plano-evacuacion-azotea-1.webp" alt="Plano de evacuación del HMH, Azotea: rutas en verde, salidas, puntos de encuentro y equipos contra incendio" data-z="1"></div>
-    <div class="card" style="margin-top:12px; padding:14px"><div class="plano-r"><div><span class="l"></span><b>Línea verde:</b> ruta desde cada sala de máquinas hasta la caja de escalera.</div><div>Bajá por la escalera hasta Planta Baja y seguí la línea verde hasta la salida.</div><div><b>Rojo:</b> extintores e hidrantes.</div><div><b>Prohibido usar los ascensores.</b></div></div></div>
+    <div style="margin-bottom:12px"><span style="font-size:12.5px; color:var(--steel-dark); font-weight:700; cursor:pointer" onclick="goTo('planos-menu')">← Rutas de evacuación</span></div>
+    <div class="section-head"><h2>Azotea</h2><p>Para quienes trabajan en la terraza. Elegí el galpón y mirá por qué escalera bajar.</p></div>
+    <select class="ip-sel" id="ipSel-te" aria-label="Galpón donde estás" onchange="ipElegir('te',this.value)"><option value="">— Elegí el galpón —</option></select>
+    <div class="ip-h"><span id="ipAyuda-te"></span><button type="button" id="ipVer-te" onclick="ipVer('te')">Ver toda la azotea</button></div>
+    <div class="ip-m" id="ipMapa-te"></div>
+    <div class="ip-p" id="ipPasos-te" aria-live="polite"></div>
   </section>
 
 
@@ -1648,7 +1671,7 @@ function codLlenarServicios(){
   const sel = document.getElementById('codServicio'); if(!sel || !MAPAS) return;
   let h = '<option value="">— Elegí tu servicio —</option>';
   [['pa','Planta Alta'],['pb','Planta Baja']].forEach(function(p){
-    const P = MAPAS.plantas[p[0]]; if(!P) return;
+    const P = p[0]==='pb' ? (IP && IP.pb) : MAPAS.plantas[p[0]]; if(!P) return;
     h += '<optgroup label="'+p[1]+'">' + P.servicios.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre,'es'); }).map(function(s){ return '<option value="'+p[0]+':'+escMapa(s.id)+'">'+escMapa(s.nombre)+'</option>'; }).join('') + '</optgroup>';
   });
   sel.innerHTML = h; sel.value = codLeerServicio();
@@ -1663,14 +1686,15 @@ function verCodigoEnMapa(cod){
   const v = (document.getElementById('codServicio')||{}).value || codLeerServicio();
   if(!v){ showToast('Elegí primero tu servicio, arriba en esta pantalla'); document.getElementById('codServicio').focus(); return; }
   const k = v.split(':')[0], id = v.slice(3);
-  if(k==='pb'){   // Planta Baja: plano general de Planos HyS, sin capas por color
+  if(k==='pb'){   // Planta Baja: abre el mapa interactivo con el servicio elegido
+    if(!IP || !IP.pb.servicios.some(function(s){ return s.id===id; })){ showToast('Volvé a elegir tu servicio, arriba en esta pantalla'); document.getElementById('codServicio').focus(); return; }
     const ban = document.getElementById('codBannerPb');
     ban.querySelector('.cb-t').innerHTML = {
-      refugio:'<b>Código Verde, al refugio.</b> El traslado a B o B1 no está dibujado en este plano: seguí a tu Líder de Sector.',
-      exterior:'<b>Código Verde, al exterior.</b> Seguí la línea verde desde tu sector hasta la salida.',
+      refugio:'<b>Código Verde, al refugio.</b> Los internados que no pueden salir pasan a B o B1 (marcados en el mapa). Seguí a tu Líder de Sector.',
+      exterior:'<b>Código Verde, al exterior.</b> Verde: tu ruta principal. Azul: la secundaria, si la verde está bloqueada.',
       pb:'<b>Código Verde, a Planta Baja.</b> Tu servicio está en Planta Baja: preparate para recibir a los que bajan.',
-      general:'<b>Código Verde general.</b> Seguí la línea verde hasta la salida y andá al punto de encuentro.'}[cod];
-    ban.style.display = 'flex'; goTo('mapa-pb'); return;
+      general:'<b>Código Verde general.</b> Seguí la ruta verde (azul si está bloqueada) y andá al punto de encuentro.'}[cod];
+    ban.style.display = 'flex'; goTo('mapa-pb'); ipElegir('pb', id); return;
   }
   const C = COD_MAPA[cod]; let txt = C.txt;
   Object.keys(C.niveles).forEach(function(nv){
@@ -1683,13 +1707,134 @@ function verCodigoEnMapa(cod){
   const sel = document.getElementById('servicioSelect'); sel.value = id;
   mostrarRutasServicio(id);
 }
-/* Zoom de los planos de Planta Baja y Azotea: mantiene a la vista el centro de lo que se mira */
-function zoomPlano(id, d){
-  const v = document.getElementById('plano-'+id), im = v.querySelector('img');
-  const z0 = +im.dataset.z || 1, z = d ? Math.min(6, Math.max(1, d>0 ? z0*1.5 : z0/1.5)) : 1;
-  const cx = (v.scrollLeft + v.clientWidth/2) / v.scrollWidth, cy = (v.scrollTop + v.clientHeight/2) / v.scrollHeight;
-  im.dataset.z = z; im.style.width = (z*100)+'%';
-  v.scrollLeft = cx*v.scrollWidth - v.clientWidth/2; v.scrollTop = cy*v.scrollHeight - v.clientHeight/2;
+/* ============ PLANTA BAJA Y AZOTEA INTERACTIVAS: se elige el servicio (lista o mapa) y se ven sus dos rutas ============ */
+let IP = null;
+const ipEst = {pb:{id:'', bloq:[], ver:null, todo:true}, te:{id:'', bloq:[], ver:null, todo:true}};
+function ipCargar(){
+  return fetch('rutas-pb-azotea.json', {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(j){
+      IP = j.plantas;
+      ['pb','te'].forEach(function(k){
+        const sel = document.getElementById('ipSel-'+k), P = IP[k];
+        sel.length = 1;
+        P.servicios.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre,'es',{numeric:true}); }).forEach(function(s){ sel.add(new Option(s.nombre, s.id)); });
+        sel.value = ipEst[k].id;
+        if(document.getElementById('view-mapa-'+k).classList.contains('active')) ipAbrir(k);
+      });
+      codLlenarServicios();
+    })
+    .catch(function(){ showToast('No se pudieron cargar las rutas. Abrí la app una vez con internet.'); });
+}
+window.addEventListener('load', ipCargar);
+window.addEventListener('resize', function(){ ['pb','te'].forEach(function(k){ if(document.getElementById('view-mapa-'+k).classList.contains('active')) ipAbrir(k); }); });
+function ipServicio(k){ return IP && IP[k].servicios.find(function(s){ return s.id===ipEst[k].id; }); }
+function ipAbrir(k){ if(!IP) return; ipEst[k].ver = ipMarco(k); ipDibujar(k); ipPasos(k); }
+function ipElegir(k, id){
+  const E = ipEst[k]; E.id = id; E.bloq = []; E.todo = !id;
+  document.getElementById('ipSel-'+k).value = id;
+  if(!IP) return;
+  ipPasos(k); ipMover(k, ipMarco(k));
+}
+function ipVer(k){ const E = ipEst[k]; if(!IP) return; E.todo = E.id ? !E.todo : true; ipPasos(k); ipMover(k, ipMarco(k)); }
+function ipBloquear(k, sal){
+  const E = ipEst[k], i = E.bloq.indexOf(sal);
+  if(i>-1) E.bloq.splice(i,1); else E.bloq.push(sal);
+  ipDibujar(k); ipPasos(k);
+}
+/* Parte del mapa que se muestra: toda la planta, o las rutas del servicio con margen */
+function ipMarco(k){
+  const P = IP[k], s = ipServicio(k), m = document.getElementById('ipMapa-'+k), f = (m.clientWidth||350)/(m.clientHeight||450);
+  let x0=0, y0=0, x1=P.tam[0], y1=P.tam[1];
+  if(s && !ipEst[k].todo){
+    const pts = [].concat.apply([], s.rutas.map(function(r){ return r.puntos; }));
+    const xs = pts.map(function(p){ return p[0]; }), ys = pts.map(function(p){ return p[1]; });
+    x0 = Math.min.apply(null,xs); x1 = Math.max.apply(null,xs); y0 = Math.min.apply(null,ys); y1 = Math.max.apply(null,ys);
+    const g = Math.max(x1-x0, (y1-y0)*f, 420)*.17; x0-=g; x1+=g; y0-=g/f; y1+=g/f;
+  }
+  let w = x1-x0, h = y1-y0; const cx = (x0+x1)/2, cy = (y0+y1)/2;
+  if(w/h < f) w = h*f; else h = w/f;
+  return [cx-w/2, cy-h/2, w, h];
+}
+let ipAnim = 0;
+function ipMover(k, dest){
+  const E = ipEst[k], de = E.ver || dest, n = ++ipAnim;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){ E.ver = dest; ipDibujar(k); return; }
+  E.ver = dest; ipDibujar(k);
+  const svg = document.querySelector('#ipMapa-'+k+' svg'), t0 = performance.now();
+  svg.setAttribute('viewBox', de.join(' '));
+  (function paso(t){
+    if(n!==ipAnim) return;
+    const q = Math.min(1, Math.max(0,(t-t0)/450)), e = 1-Math.pow(1-q,3);
+    svg.setAttribute('viewBox', de.map(function(v,i){ return v+(dest[i]-v)*e; }).join(' '));
+    if(q<1) requestAnimationFrame(paso);
+  })(t0);
+  setTimeout(function(){ if(n===ipAnim) svg.setAttribute('viewBox', dest.join(' ')); }, 700);
+}
+/* Estado de las rutas: con la principal bloqueada pasa a usarse la secundaria */
+function ipUso(k){
+  const s = ipServicio(k), b = ipEst[k].bloq; if(!s) return [];
+  const libre = s.rutas.some(function(r){ return r.tipo==='principal' && b.indexOf(r.salida)<0; });
+  return s.rutas.map(function(r){ const off = b.indexOf(r.salida)>-1; return {r:r, off:off, uso:!off && (r.tipo==='principal' || !libre)}; });
+}
+function ipDibujar(k){
+  const P = IP[k], E = ipEst[k], s = ipServicio(k), m = document.getElementById('ipMapa-'+k), v = E.ver, u = v[2]/(m.clientWidth||350);   // u = unidades del mapa por píxel de pantalla
+  const d = function(p){ return 'M'+p.map(function(q){ return q.join(','); }).join('L'); };
+  let h = '<svg viewBox="'+v.join(' ')+'" role="img" aria-label="Mapa de '+P.nombre+(s ? ': rutas de '+escMapa(s.nombre) : '')+'"><image href="'+P.imagen+'" width="'+P.tam[0]+'" height="'+P.tam[1]+'"/>';
+  P.zonas.forEach(function(z){ const r = z.r; h += '<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="'+z.c+'" opacity=".12"/>'; });
+  const uso = ipUso(k);
+  uso.slice().sort(function(a,b){ return (a.uso?1:0)-(b.uso?1:0); }).forEach(function(x){
+    const c = x.off ? 'off' : (x.r.tipo==='principal' ? 'pri' : 'sec') + (x.uso ? ' uso' : ''), p = d(x.r.puntos);
+    h += '<path class="ip-r '+c+'" d="'+p+'"/>';
+    if(!x.off){
+      if(x.uso) h += '<path class="ip-r flujo" d="'+p+'"/>';
+      const q = x.r.puntos, a = q[q.length-2], z = q[q.length-1], g = Math.atan2(z[1]-a[1], z[0]-a[0])*180/Math.PI, t = (x.uso?13:10)*u;
+      h += '<path transform="translate('+z[0]+','+z[1]+') rotate('+g+')" d="M'+(t*1.1)+',0L'+(-t*.7)+','+(-t)+'L'+(-t*.7)+','+t+'Z" fill="'+(x.r.tipo==='principal'?'#0E8F4F':'#1F5FBF')+'"/>';
+    }
+  });
+  P.zonas.forEach(function(z){ const r = z.r; h += '<text x="'+(r[0]+r[2]/2)+'" y="'+(r[1]+r[3]*.42)+'" text-anchor="middle" font-size="'+(16*u)+'" fill="'+z.c+'" stroke="#fff" stroke-width="'+(4*u)+'" paint-order="stroke">'+z.n+'</text>'; });
+  P.encuentro.forEach(function(e){ const t = 10*u; h += '<g><title>'+escMapa(e.n)+'</title><rect x="'+(e.x-t)+'" y="'+(e.y-t)+'" width="'+2*t+'" height="'+2*t+'" rx="'+3*u+'" fill="#0B6B3A"/><text x="'+e.x+'" y="'+(e.y+4*u)+'" text-anchor="middle" font-size="'+(11*u)+'" fill="#fff">PE</text></g>'; });
+  if(s){
+    P.salidas.filter(function(x){ return s.rutas.some(function(r){ return r.salida===x.id; }); }).forEach(function(x){
+      const off = E.bloq.indexOf(x.id)>-1, r = s.rutas.find(function(q){ return q.salida===x.id; }), pr = r.tipo==='principal', a = r.puntos[r.puntos.length-2], z = r.puntos[r.puntos.length-1];
+      const L = Math.hypot(z[0]-a[0], z[1]-a[1])||1, dx = (z[0]-a[0])/L, dy = (z[1]-a[1])/L, an = (x.t.length*7+16)*u, al = 24*u;
+      let cx = z[0]+dx*(an/2+16*u), cy = z[1]+dy*(al/2+18*u);
+      cx = Math.max(v[0]+an/2+3*u, Math.min(v[0]+v[2]-an/2-3*u, cx)); cy = Math.max(v[1]+al/2+3*u, Math.min(v[1]+v[3]-al/2-3*u, cy));
+      h += '<g class="ip-s" data-sal="'+x.id+'"><rect x="'+(cx-an/2)+'" y="'+(cy-al/2)+'" width="'+an+'" height="'+al+'" rx="'+6*u+'" fill="'+(off?'#D62828':pr?'#0E8F4F':'#1F5FBF')+'" stroke="#fff" stroke-width="'+1.5*u+'"/><text x="'+cx+'" y="'+(cy+4.5*u)+'" text-anchor="middle" font-size="'+(12.5*u)+'" fill="#fff"'+(off?' text-decoration="line-through"':'')+'>'+escMapa(x.t)+'</text></g>';
+    });
+    const vistos = {};
+    s.rutas.forEach(function(r){ const p = r.puntos[0]; if(vistos[p]) return; vistos[p] = 1;
+      h += '<circle class="ip-pulso" cx="'+p[0]+'" cy="'+p[1]+'" r="'+15*u+'" fill="#0D313F" opacity=".5"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+8*u+'" fill="#0D313F" stroke="#fff" stroke-width="'+2.5*u+'"/>'; });
+  } else {
+    P.servicios.forEach(function(x){ const p = x.rutas[0].puntos[0]; h += '<circle class="ip-s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+6.5*u+'" fill="#0D313F" stroke="#fff" stroke-width="'+2*u+'"><title>'+escMapa(x.nombre)+'</title></circle>'; });
+  }
+  m.innerHTML = h + '</svg>'; m.classList.toggle('sel', !!s);
+  m.onclick = function(ev){
+    const g = ev.target.closest('[data-sal]'); if(g){ ipBloquear(k, g.dataset.sal); return; }
+    if(E.id && !E.todo) return;
+    const c = m.querySelector('svg').getScreenCTM().inverse(), q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(c);
+    let mejor = null, dist = 45*u;   // toca cerca de un punto: elige el servicio más próximo
+    P.servicios.forEach(function(x){ x.rutas.forEach(function(r){ const t = Math.hypot(r.puntos[0][0]-q.x, r.puntos[0][1]-q.y); if(t<dist){ dist = t; mejor = x.id; } }); });
+    if(mejor) ipElegir(k, mejor);
+  };
+}
+function ipPasos(k){
+  const P = IP[k], E = ipEst[k], s = ipServicio(k), box = document.getElementById('ipPasos-'+k);
+  document.getElementById('ipVer-'+k).style.display = s ? '' : 'none';
+  document.getElementById('ipVer-'+k).textContent = E.todo ? 'Ver mi ruta' : (k==='pb' ? 'Ver toda la planta' : 'Ver toda la azotea');
+  document.getElementById('ipAyuda-'+k).textContent = s ? 'Tocá una salida si está bloqueada.' : 'También podés tocar un punto del mapa.';
+  if(!s){ box.innerHTML = '<div class="ip-n">'+(k==='pb' ? '<b>PE:</b> puntos de encuentro. <b>B y B1:</b> sectores que reciben a los internados que no pueden salir.' : 'Bajá siempre por escalera. <b>Prohibido usar los ascensores.</b>')+'</div>'; return; }
+  const vistos = {}; let h = '', quedan = 0;
+  ipUso(k).forEach(function(x){
+    const id = x.r.tipo+x.r.salida; if(vistos[id]) return; vistos[id] = 1; if(!x.off) quedan++;
+    const S = P.salidas.find(function(q){ return q.id===x.r.salida; }), pr = x.r.tipo==='principal';
+    h += '<div class="ip-c '+(x.off?'off':pr?'':'sec')+'"><div><b>'+(pr?'Ruta principal':'Ruta secundaria')+(x.off?' · bloqueada':(!pr && x.uso)?' · usá esta':'')+'</b><br>'+escMapa(S.t)+(S.n===S.t.toLowerCase()?'':', '+escMapa(S.n))+'</div><button type="button" data-b="'+S.id+'">'+(x.off?'Habilitar':'Marcar bloqueada')+'</button></div>';
+  });
+  if(!quedan) h = '<div class="ip-n mal"><b>Tus dos rutas están bloqueadas.</b> Alejate del humo, cerrá las puertas y seguí las indicaciones del Líder de Sector. Avisá al interno 1000.</div>' + h;
+  else if(!s.rutas.some(function(r){ return r.tipo==='secundaria'; })) h += '<div class="ip-c sec"><div><b>Ruta secundaria</b><br>s/d: todavía no está definida para este servicio.</div></div>';
+  if(k==='pb') h += '<div class="ip-n">' + (s.sector==='B'||s.sector==='B1' ? '<b>Estás en el sector '+s.sector+':</b> recibe a los internados de Planta Baja que no pueden salir.' : '<b>Internados que no pueden salir:</b> pasan a B o B1 cuando lo ordena el Líder de Sector.') + ' Los demás, afuera, van al punto de encuentro (PE).</div>';
+  else h += '<div class="ip-n">Bajá por la escalera hasta Planta Baja y salí al exterior. <b>Prohibido usar los ascensores.</b></div>';
+  box.innerHTML = h;
+  box.querySelectorAll('[data-b]').forEach(function(b){ b.addEventListener('click', function(){ ipBloquear(k, b.dataset.b); }); });
 }
 function cerrarBannerCodigo(el){ el.closest('.cod-banner').style.display = 'none'; }
 
@@ -1720,7 +1865,7 @@ const PR_ESC = [
 let prActual = null, prBien = 0, prTotal = 0;
 function prLugares(soloPa){
   let L = [];
-  if(MAPAS){ ['pa','pb'].forEach(function(k){ if(soloPa && k!=='pa') return; const P = MAPAS.plantas[k]; if(P) P.servicios.forEach(function(s){ L.push(s.nombre); }); }); }
+  if(MAPAS){ ['pa','pb'].forEach(function(k){ if(soloPa && k!=='pa') return; const P = k==='pb' ? (IP && IP.pb) : MAPAS.plantas[k]; if(P) P.servicios.forEach(function(s){ L.push(s.nombre); }); }); }
   if(!L.length) L = soloPa ? ['Pediatría','Neonatología'] : ['Laboratorio','Pediatría','Neonatología'];
   return L;
 }
@@ -1881,6 +2026,7 @@ function goTo(name){
   document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.v===name));
   cerrarAcordeones();
   window.scrollTo({top:0, behavior:'instant'});
+  if(name==='mapa-pb' || name==='mapa-te') ipAbrir(name.slice(5));
   if(name==='buzon') renderBuzon();
   manageVideoIframes(name);
 }

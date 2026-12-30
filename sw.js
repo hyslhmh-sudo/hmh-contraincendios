@@ -1,8 +1,8 @@
 /* HMH Contraincendios — funcionamiento sin conexión.
    Cada vez que publiques cambios en index.html, subí también este archivo
    cambiando el número de VERSION (v1 → v2 → v3...). */
-const VERSION = 'hmh-v20';
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mapas.json', './mapa-pa-2.jpeg', './plano-evacuacion-pb-1.webp', './plano-evacuacion-azotea-1.webp'];
+const VERSION = 'hmh-v21';
+const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './mapas.json', './mapa-pa-2.jpeg', './rutas-pb-azotea.json', './base-planta-baja-1.webp', './base-azotea-1.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)
@@ -30,11 +30,12 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(clave).then(r => r || caches.match('./'))));
     return;
   }
-  if (new URL(req.url).pathname.endsWith('/mapas.json')) {
+  const datos = ['mapas.json', 'rutas-pb-azotea.json'].find(n => new URL(req.url).pathname.endsWith('/' + n));
+  if (datos) {
     // Los mapas se editan seguido: primero la versión más nueva; sin señal, la guardada.
     e.respondWith(fetch(new Request(req.url, {cache: 'no-cache'}))
-      .then(r => { const copia = r.clone(); caches.open(VERSION).then(c => c.put('./mapas.json', copia)); return r; })
-      .catch(() => caches.match('./mapas.json')));
+      .then(r => { const copia = r.clone(); caches.open(VERSION).then(c => c.put('./' + datos, copia)); return r; })
+      .catch(() => caches.match('./' + datos)));
     return;
   }
   e.respondWith(caches.match(req).then(r => r || fetch(req)));
