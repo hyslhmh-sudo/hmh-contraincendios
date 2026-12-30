@@ -590,9 +590,9 @@
     <h2 class="em-sub-title"><span class="gicon">&#xe7f7;</span> Alarma de OTRO sector</h2>
     <div class="em-block"><b>Tu sector sigue funcionando</b>
       <ul class="em-list">
-        <li><b>No evacúes ni confines.</b> Seguí atendiendo, atento a los avisos.</li>
-        <li>Si tu sector es el refugio del área afectada: liberá pasillos y prepará camas o sillas.</li>
-        <li>Esperá indicaciones del Líder de Sector.</li>
+        <li><b>No salgas.</b> Cerrá las puertas y seguí atendiendo.</li>
+        <li>Si estás en B o B1: liberá lugar para recibir pacientes.</li>
+        <li>Esperá las indicaciones del Líder de Sector.</li>
       </ul>
     </div>
   </div>
@@ -689,29 +689,29 @@
       <summary><span class="acc-ic txt">R</span><span class="acc-t"><b>Código Rojo, [lugar]</b><span>Incendio confirmado en ese lugar</span></span><span class="acc-chev">▾</span></summary>
       <div class="acc-body">
         <div class="cod-q">«Atención, por favor. Código Rojo, Neonatología, Planta Alta.»</div>
-        <p class="cod-m">Lo escuchan: el sector afectado, su sector de refugio y los sectores vecinos. Lo pide el Conmutador al confirmar el fuego.</p>
+        <p class="cod-m">Lo escuchan: el sector afectado, B y B1 y los sectores vecinos. Lo pide el Conmutador al confirmar el fuego.</p>
         <ul class="checklist">
           <li><span class="dot"></span><div><b>Si es tu sector:</b> seguí el protocolo de incendio (botón rojo <b>Emergencia</b> → <b>Veo fuego</b>) y las indicaciones del Líder de Sector.</div></li>
-          <li><span class="dot"></span><div><b>Si tu sector es el refugio:</b> liberá pasillos y prepará camas o sillas para recibir pacientes.</div></li>
-          <li><span class="dot"></span><div><b>Si sos vecino:</b> cerrá puertas, seguí atendiendo y esperá indicaciones.</div></li>
-          <li><span class="dot"></span><div><b>Un Código Rojo no es una orden de evacuar.</b> Nadie sale hasta escuchar un Código Verde para su sector.</div></li>
+          <li><span class="dot"></span><div><b>Si estás en B o B1:</b> liberá lugar para recibir pacientes.</div></li>
+          <li><span class="dot"></span><div><b>Si es otro sector:</b> no salgas. Cerrá las puertas, seguí atendiendo y esperá las indicaciones del Líder de Sector.</div></li>
+          <li><span class="dot"></span><div><b>Un Código Rojo no hace salir a todo el hospital.</b> Del local con fuego o humo se sale enseguida, sin esperar la orden.</div></li>
         </ul>
         <div class="cod-f">Tu Líder dice: «Hay una emergencia en [lugar]. Nos preparamos y esperamos indicaciones.»</div>
       </div>
     </details>
 
     <details class="acc" name="cod" style="--acc:var(--green)">
-      <summary><span class="acc-ic txt">V</span><span class="acc-t"><b>Código Verde, [sector], al refugio</b><span>Etapa 2 · Pasar al sector de refugio</span></span><span class="acc-chev">▾</span></summary>
+      <summary><span class="acc-ic txt">V</span><span class="acc-t"><b>Código Verde, [sector], al refugio</b><span>Etapa 2 · Pasar a B o B1</span></span><span class="acc-chev">▾</span></summary>
       <div class="acc-body">
         <div class="cod-q">«Atención, por favor. Código Verde, Quirófano, al refugio.»</div>
-        <p class="cod-m">Lo escuchan: el sector nombrado y su sector de refugio. Lo ordena el Líder de Sector, con aviso al Director de la Emergencia.</p>
+        <p class="cod-m">Lo escuchan: el sector nombrado, B y B1. Lo ordena el Líder de Sector, con aviso al Director de la Emergencia. Si el humo avanza, da la orden de viva voz, sin esperar el anuncio.</p>
         <ul class="checklist">
-          <li><span class="dot"></span><div><b>Si es tu sector:</b> salen primero las visitas; después, los pacientes, hacia el sector de refugio. Los que no caminan, por la <b>ruta rosa</b>.</div></li>
-          <li><span class="dot"></span><div>Es un <b>traslado de protección</b> al sector vecino, del otro lado de las puertas cortafuego. No es una salida.</div></li>
+          <li><span class="dot"></span><div><b>Si es tu sector:</b> las visitas y los pacientes que caminan salen primero, guiados por el personal. Los internados que no pueden salir pasan a <b>B o B1 de la misma planta</b>.</div></li>
+          <li><span class="dot"></span><div>Es un <b>traslado de protección</b> dentro de la misma planta. No es una salida.</div></li>
           <li><span class="dot"></span><div>Cerrá las puertas al pasar. <b>Nunca uses los ascensores.</b> El Líder cuenta a las personas.</div></li>
-          <li><span class="dot"></span><div><b>Si tu sector es el refugio:</b> recibí a los pacientes y ayudá a ubicarlos.</div></li>
+          <li><span class="dot"></span><div><b>Si estás en B o B1:</b> recibí a los pacientes y ayudá a ubicarlos.</div></li>
         </ul>
-        <div class="cod-f">Tu Líder dice: «Pasamos a [sector de refugio].»</div>
+        <div class="cod-f">Tu Líder dice: «Pasamos a [B o B1].»</div>
         <button type="button" class="cod-mapa" onclick="verCodigoEnMapa('refugio')">Ver mi traslado en el mapa ›</button>
       </div>
     </details>
@@ -898,7 +898,7 @@
         </ul>
       </div>
     </details>
-    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v19 · 30/12/2026 · Servicio de Higiene y Seguridad Laboral</p>
+    <p style="font-size:12px; color:var(--ink-soft); margin-top:14px; text-align:center">Versión hmh-v20 · 30/12/2026 · Servicio de Higiene y Seguridad Laboral</p>
   </section>
 
   <!-- ===================== EXTINTORES ===================== -->
@@ -964,8 +964,8 @@
       <summary><span class="acc-ic txt">1–4</span><span class="acc-t"><b>Las cuatro etapas</b><span>Quién ordena cada una</span></span><span class="acc-chev">▾</span></summary>
       <div class="acc-body">
         <ul class="checklist">
-          <li><span class="dot"></span><div><b>1 · Confinamiento del local.</b> Se saca a las personas del local afectado y se cierra la puerta. Ordena: Líder de Sector. No se anuncia: se dice de viva voz.</div></li>
-          <li><span class="dot"></span><div><b>2 · Evacuación horizontal.</b> Todo el sector pasa al sector vecino (refugio), del otro lado de las puertas cortafuego. Ordena: Líder de Sector, con aviso al Director. Se anuncia «Código Verde, [sector], al refugio».</div></li>
+          <li><span class="dot"></span><div><b>1 · Confinamiento del local.</b> Se saca a las personas del local con fuego o humo y se cierra la puerta, sin esperar la orden. No se anuncia: se dice de viva voz.</div></li>
+          <li><span class="dot"></span><div><b>2 · Evacuación horizontal.</b> Las visitas y los pacientes que caminan salen primero. Los internados que no pueden salir pasan a B o B1 de la misma planta. Ordena: Líder de Sector, con aviso al Director. Se anuncia «Código Verde, [sector], al refugio»; si el humo avanza, se ordena de viva voz.</div></li>
           <li><span class="dot"></span><div><b>3 · Evacuación vertical.</b> De Planta Alta a Planta Baja por las escaleras protegidas. Ordena: Director de la Emergencia. Se anuncia «Código Verde, [sectores], a Planta Baja».</div></li>
           <li><span class="dot"></span><div><b>4 · Evacuación total.</b> Todos salen al punto de encuentro. Ordena: Director de la Emergencia o jefe de Bomberos. Se anuncia «Código Verde general».</div></li>
           <li><span class="dot"></span><div>Cada etapa se activa solo si la anterior no alcanza. <b>Nunca se usan los ascensores.</b></div></li>
@@ -973,13 +973,15 @@
       </div>
     </details>
     <details class="acc" name="evac" style="--acc:var(--red)">
-      <summary><span class="acc-ic"><span class="gicon">&#xe7f7;</span></span><span class="acc-t"><b>Código Rojo en tu sector</b><span>Esperá la orden</span></span><span class="acc-chev">▾</span></summary>
+      <summary><span class="acc-ic"><span class="gicon">&#xe7f7;</span></span><span class="acc-t"><b>Código Rojo en tu sector</b><span>Qué hacer en el momento</span></span><span class="acc-chev">▾</span></summary>
       <div class="acc-body">
         <ul class="checklist">
-          <li><span class="dot"></span><div>El hospital <b>no se evacúa por decisión individual</b>. El Director de la Emergencia decide la estrategia.</div></li>
-          <li><span class="dot"></span><div>Cerrá puertas, liberá pasillos y prepará a los pacientes para un posible traslado.</div></li>
-          <li><span class="dot"></span><div>Esperá la orden del <b>Líder de Sector</b>.</div></li>
-          <li><span class="dot"></span><div>Nadie sale hasta escuchar un <b>Código Verde</b> para su sector.</div></li>
+          <li><span class="dot"></span><div><b>Si hay fuego o humo donde estás,</b> sacá a las personas de ese local y cerrá la puerta. No esperes la orden.</div></li>
+          <li><span class="dot"></span><div>Avisá al <b>interno 1000</b> o accioná el pulsador.</div></li>
+          <li><span class="dot"></span><div>Las visitas y los pacientes que caminan salen primero, guiados por el personal.</div></li>
+          <li><span class="dot"></span><div>Los internados que no pueden salir pasan a <b>B o B1 de la misma planta</b> cuando lo ordena el Líder de Sector.</div></li>
+          <li><span class="dot"></span><div>Si el humo avanza, el Líder de Sector da la orden de viva voz, sin esperar el anuncio.</div></li>
+          <li><span class="dot"></span><div><b>No uses los ascensores.</b></div></li>
         </ul>
       </div>
     </details>
@@ -1060,7 +1062,7 @@
       <div class="acc-body">
         <ul class="checklist">
           <li><span class="dot"></span><div>Cualquiera que detecta, actúa: aviso y <b>Conmutador (interno 1000)</b>.</div></li>
-          <li><span class="dot"></span><div>No evacúa por su cuenta: espera la orden del Líder de Sector.</div></li>
+          <li><span class="dot"></span><div>Si hay fuego o humo donde está, saca a las personas del local y cierra la puerta, sin esperar la orden. Para mover el resto del sector, sigue al Líder de Sector.</div></li>
           <li><span class="dot"></span><div>No interrumpe la atención por una alarma sin orden.</div></li>
           <li><span class="dot"></span><div>Mantiene rutas libres y respeta la señalización.</div></li>
         </ul>
@@ -1071,7 +1073,7 @@
       <div class="acc-body">
         <ul class="checklist">
           <li><span class="dot"></span><div>Verifica la alarma de su sector (máx. 2 min) e informa al Conmutador.</div></li>
-          <li><span class="dot"></span><div>Ordena el confinamiento del local y la evacuación horizontal de su sector (etapas 1 y 2), con aviso al Director. En las etapas 3 y 4 transmite la orden del Director y conduce la evacuación del sector.</div></li>
+          <li><span class="dot"></span><div>Conduce el confinamiento del local y ordena la evacuación horizontal de su sector (etapas 1 y 2), con aviso al Director. Si el humo avanza, da la orden de viva voz, sin esperar el anuncio. En las etapas 3 y 4 transmite la orden del Director y conduce la evacuación del sector.</div></li>
           <li><span class="dot"></span><div>Con cada código, dice en su sector, de viva voz, qué hacer (ver <b>Códigos</b>).</div></li>
           <li><span class="dot"></span><div>Reporta el conteo del personal y pacientes a su cargo.</div></li>
         </ul>
@@ -1247,7 +1249,7 @@
         <button type="button" class="tg-nv" data-nv="alternativa" aria-pressed="false" onclick="toggleNivel('alternativa')"><span class="l" style="background:#1F5FBF"></span><span><b>Azul:</b> salida alternativa, si no se puede salir por la verde (más tiempo de evacuación).</span><span class="tg-sw"></span></button>
         <button type="button" class="tg-nv" data-nv="no-recomendada" aria-pressed="false" onclick="toggleNivel('no-recomendada')"><span class="l" style="background:#E6A700"></span><span><b>Amarillo:</b> no recomendada pero posible: ahí no está planificada la asistencia del paciente.</span><span class="tg-sw"></span></button>
         <div style="font-size:11.5px;font-weight:800;color:var(--steel-dark);text-transform:uppercase;letter-spacing:.4px;margin-top:6px">Pacientes que no pueden evacuar caminando</div>
-        <button type="button" class="tg-nv" data-nv="tr-recomendado" aria-pressed="false" onclick="toggleNivel('tr-recomendado')"><span class="l" style="background:#E0218A"></span><span><b>Rosa:</b> traslado horizontal recomendado al sector de refugio.</span><span class="tg-sw"></span></button>
+        <button type="button" class="tg-nv" data-nv="tr-recomendado" aria-pressed="false" onclick="toggleNivel('tr-recomendado')"><span class="l" style="background:#E0218A"></span><span><b>Rosa:</b> traslado horizontal recomendado a B o B1.</span><span class="tg-sw"></span></button>
         <button type="button" class="tg-nv" data-nv="tr-no-apto" aria-pressed="false" onclick="toggleNivel('tr-no-apto')"><span class="l" style="background:#8A9099"></span><span><b>Gris:</b> recorrido no apto para camilla o cama.</span><span class="tg-sw"></span></button>
       </div>
       <div id="infoPa" class="info-serv" style="display:none"></div>
@@ -1309,7 +1311,7 @@
         <label style="font-size:12.5px; font-weight:700; color:var(--navy); display:block; margin-top:14px; margin-bottom:8px">Evacuación horizontal (entre sectores)</label>
         <select id="horizontalSelect" onchange="mostrarRutaHorizontal(this.value)" style="width:100%; padding:12px; border-radius:10px; border:1.5px solid var(--line); font-size:14px; background:#fff; color:var(--navy)">
         <option value="">— Elegí un recorrido —</option></select>
-        <p style="font-size:12.5px; color:var(--ink-soft); margin-top:10px; line-height:1.45">Es un <b>traslado de protección</b> al sector vecino, no una salida. Si la emergencia avanza, desde el sector de refugio se sale por su propia salida, nunca volviendo por el sector afectado.</p>
+        <p style="font-size:12.5px; color:var(--ink-soft); margin-top:10px; line-height:1.45">Es un <b>traslado de protección</b> a B o B1 de la misma planta, no una salida. Si la emergencia avanza, desde ahí se sale por su propia salida, nunca volviendo por el sector afectado.</p>
       </div>
     </details>
   </section>
@@ -1474,7 +1476,7 @@ const TRIVIA = [
   {q:"Sentís olor a gas en tu sector. ¿Qué hacés?", opts:["Cierro la puerta y llamo al Conmutador desde el teléfono del sector","Abro puertas y ventanas, me alejo y aviso al Conmutador desde un teléfono fuera de la zona","Apago las luces y los equipos para evitar riesgos","Busco el origen del olor con un encendedor"], correct:1, exp:"Ante gas se hace lo contrario que ante incendio: se ventila (no se confina) y no se usa ningún teléfono, radio ni interruptor dentro de la zona, porque cualquier chispa puede provocar una explosión. Se avisa recién al estar fuera del sector."},
   {q:"Un equipo tira chispas y sale humo, pero no hay llama. ¿Qué hacés?", opts:["Lo desenchufo rápido","Le tiro agua","No lo toco, me alejo y aviso: grito + Conmutador desde el lugar","Espero a ver si el humo se disipa"], correct:2, exp:"Con chispas o arco eléctrico no se toca el equipo ni se intenta desconectarlo: riesgo de electrocución. Se avisa como ante un incendio y Mantenimiento corta el circuito en el tablero."},
   {q:"Si tu ropa se prende fuego, ¿qué tenés que hacer?", opts:["Correr para que el viento apague las llamas","Tirarte al suelo y rodar","Sacarte la ropa de inmediato sin importar dónde","Buscar agua antes que nada"], correct:1, exp:"Hay que tirarse al suelo y rodar, cubriéndose el rostro con las manos."},
-  {q:"Suena la alarma de tu sector, pero nadie ve humo ni fuego. ¿Qué corresponde?", opts:["Evacuar el sector de inmediato","El Líder de Sector verifica en máximo 2 minutos y el resto sigue atendiendo pacientes","Esperar a ver si la alarma se apaga sola","Restablecer la alarma sin avisar a nadie"], correct:1, exp:"Sin evidencia inequívoca se verifica primero, en un plazo máximo de 2 minutos, sin interrumpir la atención. Si no hay nada anormal, se informa al Conmutador y Mantenimiento restablece el sistema. Si hay llamas, humo denso o Código Rojo en tu sector, no se verifica: protocolo de incendio directo."},
+  {q:"Suena la alarma de tu sector, pero nadie ve humo ni fuego. ¿Qué corresponde?", opts:["Evacuar el sector de inmediato","El Líder de Sector verifica en máximo 2 minutos y el resto sigue atendiendo pacientes","Esperar a ver si la alarma se apaga sola","Restablecer la alarma sin avisar a nadie"], correct:1, exp:"Sin evidencia inequívoca se verifica primero, en un plazo máximo de 2 minutos, sin interrumpir la atención. Si no hay nada anormal, se informa al Conmutador y Mantenimiento restablece el sistema. Si hay llamas, humo denso o Código Rojo en tu sector, no se verifica: se saca a las personas del local con fuego o humo, se cierra la puerta y se avisa, sin esperar la orden."},
 ];
 let triviaIdx = 0;
 let triviaRespuestas = [];
@@ -1652,7 +1654,7 @@ function codLlenarServicios(){
   sel.innerHTML = h; sel.value = codLeerServicio();
 }
 const COD_MAPA = {
-  refugio: {niveles:{'preferente':false,'alternativa':false,'no-recomendada':false,'tr-recomendado':true,'tr-no-apto':true}, txt:'<b>Código Verde, al refugio.</b> Rosa: traslado recomendado al sector de refugio para los que no caminan. Gris: recorrido no apto para camilla o cama.'},
+  refugio: {niveles:{'preferente':false,'alternativa':false,'no-recomendada':false,'tr-recomendado':true,'tr-no-apto':true}, txt:'<b>Código Verde, al refugio.</b> Rosa: traslado recomendado a B o B1 para los que no caminan. Gris: recorrido no apto para camilla o cama.'},
   exterior: {niveles:{'preferente':true,'alternativa':true,'no-recomendada':false,'tr-recomendado':false,'tr-no-apto':false}, txt:'<b>Código Verde, al exterior.</b> Verde: tu salida de preferencia. Azul: la alternativa, si la verde está bloqueada.'},
   pb:       {niveles:{'preferente':true,'alternativa':false,'no-recomendada':false,'tr-recomendado':false,'tr-no-apto':false}, txt:'<b>Código Verde, a Planta Baja.</b> Tu ruta verde lleva a la caja de escalera por la que bajás. Nunca por ascensor.'},
   general:  {niveles:{'preferente':true,'alternativa':true,'no-recomendada':false,'tr-recomendado':false,'tr-no-apto':false}, txt:'<b>Código Verde general.</b> Verde: tu salida de preferencia al punto de encuentro. Azul: la alternativa, si la verde está bloqueada.'}
@@ -1664,7 +1666,7 @@ function verCodigoEnMapa(cod){
   if(k==='pb'){   // Planta Baja: plano general de Planos HyS, sin capas por color
     const ban = document.getElementById('codBannerPb');
     ban.querySelector('.cb-t').innerHTML = {
-      refugio:'<b>Código Verde, al refugio.</b> El traslado al refugio no está dibujado en este plano: seguí a tu Líder de Sector.',
+      refugio:'<b>Código Verde, al refugio.</b> El traslado a B o B1 no está dibujado en este plano: seguí a tu Líder de Sector.',
       exterior:'<b>Código Verde, al exterior.</b> Seguí la línea verde desde tu sector hasta la salida.',
       pb:'<b>Código Verde, a Planta Baja.</b> Tu servicio está en Planta Baja: preparate para recibir a los que bajan.',
       general:'<b>Código Verde general.</b> Seguí la línea verde hasta la salida y andá al punto de encuentro.'}[cod];
@@ -1693,21 +1695,21 @@ function cerrarBannerCodigo(el){ el.closest('.cod-banner').style.display = 'none
 
 /* Modo Practicar: anuncio de simulacro + lugar del sector que escucha → qué hace el sector */
 const PR_ACC = {
-  inc:  'Aplicar el protocolo de incendio en el lugar: confinar y avisar',
+  inc:  'Sacar a las personas del local con fuego, cerrar la puerta y avisar',
   esp:  'Cerrar puertas, seguir atendiendo y esperar indicaciones',
   rec:  'Prepararse para recibir pacientes',
-  ref:  'Trasladar a todos al sector de refugio y cerrar puertas cortafuego',
+  ref:  'Pasar a B o B1 a los internados que no pueden salir y cerrar las puertas',
   ext:  'Salir por la ruta verde al punto de encuentro',
   baj:  'Bajar a Planta Baja por la caja de escalera, sin ascensor',
   rev:  'Revisar el sector sin tocar nada e informar «sin novedad» o «hallazgo»',
   vol:  'Volver a la actividad'
 };
 const PR_ESC = [
-  {cod:'Código Rojo, {A}', rol:'Tu sector es <b>{A}</b>, el lugar nombrado.', ok:'inc', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'En tu sector hay fuego: protocolo de incendio (rescatar si es seguro, avisar, cerrar la puerta). Para pasar al refugio hace falta un Código Verde.'},
-  {cod:'Código Rojo, {A}', rol:'Tu sector es el <b>sector de refugio</b> de {A}.', ok:'rec', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'El refugio libera pasillos y prepara camas o sillas. Todavía nadie se mueve: un Código Rojo no es una orden de evacuar.'},
-  {cod:'Código Rojo, {A}', rol:'Tu sector es <b>vecino</b> de {A}.', ok:'esp', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'Los vecinos cierran puertas y siguen atendiendo. Se sale solo con un Código Verde para tu sector.'},
-  {cod:'Código Verde, {A}, al refugio', rol:'Tu sector es <b>{A}</b>.', ok:'ref', fr:'Pasamos a [sector de refugio].', exp:'Etapa 2: todo el sector pasa al sector de refugio, del otro lado de las puertas cortafuego. Los que no caminan, por la ruta rosa.'},
-  {cod:'Código Verde, {A}, al refugio', rol:'Tu sector es el <b>sector de refugio</b> de {A}.', ok:'rec', fr:'Recibimos a los pacientes de {A}.', exp:'El refugio recibe a los pacientes y ayuda a ubicarlos.'},
+  {cod:'Código Rojo, {A}', rol:'Tu sector es <b>{A}</b>, el lugar nombrado.', ok:'inc', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'Del local con fuego o humo se sale enseguida y se cierra la puerta, sin esperar la orden. El paso a B o B1 lo ordena el Líder de Sector.'},
+  {cod:'Código Rojo, {A}', rol:'Tu sector está en <b>B o B1</b> y no es el afectado.', ok:'rec', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'B y B1 liberan lugar para recibir a los internados que no pueden salir.'},
+  {cod:'Código Rojo, {A}', rol:'Tu sector es <b>vecino</b> de {A}.', ok:'esp', fr:'Hay una emergencia en {A}. Nos preparamos y esperamos indicaciones.', exp:'Los demás sectores no salen: cierran las puertas, siguen atendiendo y esperan las indicaciones del Líder de Sector.'},
+  {cod:'Código Verde, {A}, al refugio', rol:'Tu sector es <b>{A}</b>.', ok:'ref', fr:'Pasamos a [B o B1].', exp:'Etapa 2: las visitas y los pacientes que caminan salen primero. Los internados que no pueden salir pasan a B o B1 de la misma planta.'},
+  {cod:'Código Verde, {A}, al refugio', rol:'Tu sector está en <b>B o B1</b> y recibe a {A}.', ok:'rec', fr:'Recibimos a los pacientes de {A}.', exp:'B y B1 reciben a los pacientes y ayudan a ubicarlos.'},
   {cod:'Código Verde, {A}, al exterior', rol:'Tu sector es <b>{A}</b>.', ok:'ext', fr:'Salimos por la salida [N] al punto de encuentro.', exp:'Se sale por la ruta verde (azul si la verde está bloqueada) y se hace el recuento en el punto de encuentro.'},
   {cod:'Código Verde, {A} y {B}, a Planta Baja', rol:'Tu sector es <b>{A}</b>, en Planta Alta.', ok:'baj', fr:'Bajamos a Planta Baja por la escalera [N].', exp:'Etapa 3: se baja por la caja de escalera protegida que indica tu ruta. Nunca por ascensor.', pa:true},
   {cod:'Código Verde, {A} y {B}, a Planta Baja', rol:'Tu sector está en <b>Planta Baja</b> y recibe a los que bajan.', ok:'rec', fr:'Recibimos a los que bajan de Planta Alta.', exp:'Los sectores de Planta Baja que reciben preparan el lugar.', pa:true},
@@ -1783,7 +1785,7 @@ function infoServicio(k, servicioKey){
   if(!s){ el.style.display='none'; el.innerHTML=''; return; }
   const ref = s.refugio ? (P.servicios.find(function(x){ return x.id===s.refugio; })||{}).nombre : '';
   const nTr = (P.traslados||[]).filter(function(t){ return t.servicio===servicioKey; }).length;
-  let h = '<b>Sector de refugio</b> (pacientes que no caminan): ' + (ref ? escMapa(ref) : 's/d (revisar)') + (nTr ? '' : '<br><span style="color:var(--ink-soft)">Traslado aún no dibujado (s/d).</span>');
+  let h = '<b>Sector de refugio</b> (pacientes que no caminan): ' + (ref ? escMapa(ref) : 'B o B1 de la misma planta') + (nTr ? '' : '<br><span style="color:var(--ink-soft)">Traslado aún no dibujado (s/d).</span>');
   if(s.critico) h += '<div class="crit"><b>Situación crítica</b> (cirugía en curso, trabajo de parto, ARM/AVM, neonatos): seguí el protocolo propio del servicio.<br>' + (s.criticoTexto ? escMapa(s.criticoTexto).replace(/\n/g,'<br>') : 's/d (revisar): protocolo a validar con el servicio.') + '</div>';
   el.innerHTML = h; el.style.display = 'block';
 }
